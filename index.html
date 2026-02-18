@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deskflow | Organized Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* --- BRAND TOKENS --- */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8f9fa;
+        --bg-glass: rgba(255, 255, 255, 0.8);
+        
+        --text-primary: #111827;
+        --text-secondary: #6b7280;
+        --text-muted: #9ca3af;
+        
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        
+        --border: #f3f4f6;
+
+        /* Typography */
+        --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        
+        /* Premium Easing (Apple-style) */
+        --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body {
+        font-family: var(--font-family);
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+        overflow-x: hidden;
+      }
+
+      /* --- ATMOSPHERIC MOTION --- */
+      
+      /* Slower, calmer drift */
+      @keyframes blob {
+        0% { transform: translate(0px, 0px) scale(1); opacity: 0.5; }
+        33% { transform: translate(30px, -50px) scale(1.05); opacity: 0.4; }
+        66% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.6; }
+        100% { transform: translate(0px, 0px) scale(1); opacity: 0.5; }
+      }
+      .animate-blob {
+        animation: blob 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        filter: blur(80px);
+      }
+      .animation-delay-2000 { animation-delay: 4s; }
+      .animation-delay-4000 { animation-delay: 8s; }
+
+      /* Progressive Reveal */
+      @keyframes revealUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-on-scroll {
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .animate-on-scroll.visible {
+        animation: revealUp 1s var(--ease-spring) forwards;
+      }
+
+      /* Mockup Float */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-float {
+        animation: float 8s ease-in-out infinite;
+      }
+
+      /* --- UTILITIES --- */
+      
+      .bg-grid {
+        background-size: 60px 60px;
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+        mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+      }
+
+      /* Precise Buttons */
+      .btn-primary {
+        position: relative;
+        background: var(--text-primary); /* Dark, premium */
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+        border: none;
+        cursor: pointer;
+        transition: all 0.4s var(--ease-spring);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      }
+      .btn-primary:hover {
+        transform: scale(1.02);
+        background: #000000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+      /* Subtle inner shine */
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 10px;
+        padding: 1px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--text-primary);
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.3s var(--ease-spring);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-secondary:hover {
+        background: #fafafa;
+        border-color: #e5e7eb;
+        transform: scale(1.02);
+      }
+
+      .card-hover {
+        transition: all 0.5s var(--ease-spring);
+        will-change: transform, box-shadow;
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+      }
+      
+      .text-balance {
+        text-wrap: balance;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
